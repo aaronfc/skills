@@ -12,6 +12,7 @@ Right now:
 - **[`pr-authoring/screenshots/`](pr-authoring/screenshots/)** — add visual proof to pull requests.
 - **[`sharpen-skill/`](sharpen-skill/)** — simplify skills with evaluation-backed checks.
 - **`testing/`** — skills I am testing or experimenting with, including Matt Pocock's [`handoff`](testing/mattpocock/handoff/) for passing context to another agent.
+  - [`/aa:babysit-pr`](testing/babysit-pr/SKILL.md) — monitor a pull request and ask for approval before acting on feedback.
   - [`/aa:review-pr`](testing/review-pr/SKILL.md) — review changes and rank findings by priority.
   - [`/aa:publish-review`](testing/publish-review/SKILL.md) — discuss existing review findings and approve each comment before posting.
   - [`/aa:my-words`](testing/my-words/SKILL.md) — draft findings and replies to PR feedback in your voice. Approve each message before posting.
