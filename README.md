@@ -3,15 +3,11 @@
 
 # skills
 
-My Claude Code workflow as it evolves, published so I can point at it.
-
-## Skills
-
-The table uses the first sentence of each tracked `SKILL.md` description. Skills under `testing/` are experimental, including Matt Pocock's `handoff`.
+My coding workflow as it evolves, published so I can point at it.
 
 <!-- skills:start -->
 
-### Stable
+## Stable
 
 | Skill | Description |
 | --- | --- |
@@ -20,7 +16,7 @@ The table uses the first sentence of each tracked `SKILL.md` description. Skills
 | [aa:create-pr:screenshots](pr-authoring/screenshots/SKILL.md) | Add visual proof to a pull request for UI changes. |
 | [aa:sharpen-skill](sharpen-skill/SKILL.md) | Use to simplify a skill to its essential ideas — "sharpen this skill", "make this SKILL.md shorter/simpler", or "/aa:sharpen-skill [path]". |
 
-### Experimental
+## Experimental
 
 | Skill | Description |
 | --- | --- |
@@ -33,34 +29,18 @@ The table uses the first sentence of each tracked `SKILL.md` description. Skills
 
 <!-- skills:end -->
 
-Regenerate the table locally with `ruby scripts/sync-readme.rb`. GitHub Actions also updates it after pushes to `main`.
+## Install
 
-Install via [skills.sh](https://www.skills.sh):
+Use [skills.sh](https://www.skills.sh):
 
-```
+```bash
 npx skills@latest add aaronfc/skills
 ```
 
-### Local symlink install
-
-From a local checkout, run one command so edits take effect immediately through symlinks without `npx skills` or a background process:
+Or use the local symlink install:
 
 ```bash
 ./scripts/install-skills.py
-```
-
-By default, this discovers every tracked `SKILL.md` (including nested skills under `testing/`) and symlinks each skill into three non-overlapping global skill directories:
-
-- Shared Agent Skills (`~/.agents/skills`) — used by Codex and other Agent Skills tools
-- Claude Code (`~/.claude/skills`)
-- Antigravity (`~/.gemini/config/skills`) — shared by Antigravity App, CLI (`agy`), and IDE
-
-Each installed folder name comes from the skill's `SKILL.md` frontmatter `name` (for example, `aa:babysit-pr` → `aa-babysit-pr`), independent of its directory path. Rerunning the command installs new skills, updates checkout-owned links after a skill moves out of `testing/`, and removes stale checkout-owned links when a skill is removed or renamed. Unrelated skills, existing copies, and conflicting symlinks are preserved untouched and reported (exiting non-zero) so you can decide whether to migrate them.
-
-Use `--dry-run` to preview changes and conflicts, `--client agents,claude` to sync a subset of clients, or `--target <path>` to install into custom directories. Run the installer tests against temporary directories with:
-
-```bash
-python3 -m unittest discover -s tests
 ```
 
 ## Evaluations
@@ -68,6 +48,8 @@ python3 -m unittest discover -s tests
 Some skills ship with an `EVALUATIONS.yaml`. I'm using these to dogfood [unvibe](https://github.com/aaronfc/unvibe), a framework I built for writing evaluations for skills.
 
 ## Changelog
+
+- **2026-12-03** — Clean up and automate README.
 
 - **2026-11-24** — Renamed `review-code` to `review-pr` and `walk-pr` to `gandalf`. Added `my-words` alongside `publish-review` to try drafting findings and review-thread replies with one skill.
 

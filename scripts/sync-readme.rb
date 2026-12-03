@@ -40,7 +40,7 @@ abort 'README.md: expected one skill table between the markers' unless original.
 newline = original.include?("\r\n") ? "\r\n" : "\n"
 table = [start_marker]
 { 'Stable' => stable, 'Experimental' => experimental }.each do |heading, paths|
-  table.concat(['', "### #{heading}", '', '| Skill | Description |', '| --- | --- |'])
+  table.concat(['', "## #{heading}", '', '| Skill | Description |', '| --- | --- |'])
   table.concat(paths.map { |path| skill_row(path) })
 end
 table.concat(['', end_marker])
