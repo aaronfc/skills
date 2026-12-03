@@ -5,18 +5,35 @@
 
 My Claude Code workflow as it evolves, published so I can point at it.
 
-Right now:
+## Skills
 
-- **[`afk/`](afk/)** — autonomous issue implementation or research.
-- **[`pr-authoring/create/`](pr-authoring/create/)** — create or update draft pull requests.
-- **[`pr-authoring/screenshots/`](pr-authoring/screenshots/)** — add visual proof to pull requests.
-- **[`sharpen-skill/`](sharpen-skill/)** — simplify skills with evaluation-backed checks.
-- **`testing/`** — skills I am testing or experimenting with, including Matt Pocock's [`handoff`](testing/mattpocock/handoff/) for passing context to another agent.
-  - [`/aa:babysit-pr`](testing/babysit-pr/SKILL.md) — monitor a pull request and ask for approval before acting on feedback.
-  - [`/aa:review-pr`](testing/review-pr/SKILL.md) — review changes and rank findings by priority.
-  - [`/aa:publish-review`](testing/publish-review/SKILL.md) — discuss existing review findings and approve each comment before posting.
-  - [`/aa:my-words`](testing/my-words/SKILL.md) — draft findings and replies to PR feedback in your voice. Approve each message before posting.
-  - [`/aa:gandalf`](testing/gandalf/SKILL.md) — talk through a reviewed PR before deciding whether to approve.
+The table uses the first sentence of each tracked `SKILL.md` description. Skills under `testing/` are experimental, including Matt Pocock's `handoff`.
+
+<!-- skills:start -->
+
+### Stable
+
+| Skill | Description |
+| --- | --- |
+| [aa:afk](afk/SKILL.md) | Work a GitHub issue end-to-end on your own — use a supplied issue or find a ready unblocked task, then either implement it and open a PR or research it and post evidence-backed findings. |
+| [aa:create-pr](pr-authoring/create/SKILL.md) | Create or update a GitHub PR only when explicitly requested or invoked with /aa:create-pr. |
+| [aa:create-pr:screenshots](pr-authoring/screenshots/SKILL.md) | Add visual proof to a pull request for UI changes. |
+| [aa:sharpen-skill](sharpen-skill/SKILL.md) | Use to simplify a skill to its essential ideas — "sharpen this skill", "make this SKILL.md shorter/simpler", or "/aa:sharpen-skill [path]". |
+
+### Experimental
+
+| Skill | Description |
+| --- | --- |
+| [aa:babysit-pr](testing/babysit-pr/SKILL.md) | Wait read-only for pull-request events, triage new human feedback, propose evidence-backed actions, and require approval before changing code while never posting PR replies. |
+| [aa:gandalf](testing/gandalf/SKILL.md) | Guide a reviewer through an already reviewed pull request, one concept at a time. |
+| [handoff](testing/mattpocock/handoff/SKILL.md) | Compact the current conversation into a handoff document for another agent to pick up. |
+| [aa:my-words](testing/my-words/SKILL.md) | Walk through existing PR review findings one at a time. |
+| [aa:publish-review](testing/publish-review/SKILL.md) | Walk Aaron through posting existing PR findings when he asks to publish them or invokes /aa:publish-review. |
+| [aa:review-pr](testing/review-pr/SKILL.md) | Review changed code through a main-agent correctness review and independent security, consistency, and simplicity passes. |
+
+<!-- skills:end -->
+
+Regenerate the table locally with `ruby scripts/sync-readme.rb`. GitHub Actions also updates it after pushes to `main`.
 
 Install via [skills.sh](https://www.skills.sh):
 
