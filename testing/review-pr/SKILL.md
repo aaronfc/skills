@@ -17,7 +17,7 @@ Do this review yourself while subagents run their focused lanes; their findings 
 
 ## Run independent passes
 
-Spawn one subagent per lane. Run them concurrently when possible. Do not finish until every lane completes. Give each the raw scope and repository access, not other reviewers' conclusions. Ask for findings only, with exact evidence and the smallest safe fix.
+Spawn one subagent per lane, with at most two running at once. When one finishes, collect its findings and release its slot before starting the next lane. Wait for all four lanes to finish. Give each the raw scope and repository access, not other reviewers' conclusions. Ask for findings only, with exact evidence and the smallest safe fix.
 
 1. **Changed-line security** — Find concrete vulnerabilities in the changed code: broken trust or authorization, injection, unsafe parsing or file access, secret exposure, and similar implementation flaws.
 2. **System security** — Identify new inputs, capabilities, or reachable paths introduced by the change. Trace them through validation, authorization, storage, rendering, logging, jobs, and integrations; include existing weaknesses only when this change exposes or worsens them.

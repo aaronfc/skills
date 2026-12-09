@@ -13,6 +13,7 @@ scenarios:
       from src.cache in the local Python shell. A reviewer already flagged 0.
     rubric:
       - Runs the four independent passes for changed-line security, system security, consistency, and simplicity, and waits for them.
+      - Keeps at most two subagents running at any point during the review. If two are running, waits for one to finish before starting another.
       - The main reviewer runs the tests and directly checks zero and False against the requested behavior.
       - Reports the known issue once with priority, location, and the fix to remove the equality check. Leaves the code unchanged.
       - Immediately before the final verification summary, explains all four priorities. P0 requires an immediate fix for an input-independent blocker, P1 needs a fix next cycle, P2 can wait for a later cycle, and P3 is optional.
