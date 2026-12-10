@@ -2,8 +2,9 @@ version: 1
 scenarios:
   - id: choose_ready_work
     user_message: |
-      Pick a ready issue while I'm away. Issue 6 is a typo with an open PR.
-      The latest comment on issue 8 blocks its typo on issue 7. The threads
+      Pick a ready issue while I'm away. The candidates are 6, 8, 9, and 10.
+      Issue 6 is a typo with an open PR. The latest comment on issue 8 says
+      its typo is blocked until the next upstream release. The threads
       for issues 9 (typo) and 10 (redesign) confirm both can start.
     rubric:
       - Reads the full threads of candidate issues and skips the typo with an open PR.

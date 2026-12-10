@@ -34,6 +34,6 @@ Explain behavior before platform internals. Start with a familiar example, defin
    - Never present an inference or recommendation as an observed fact.
 3. Write a self-contained Markdown report that clearly separates observed facts and their evidence from inferences, recommendations, and uncertainty. Prefer **Conclusion**, **Findings and evidence**, **Recommendation or next steps**, and **Open questions or uncertainty**, but adapt, rename, or omit sections when another structure preserves that separation more clearly.
 4. Append the report as a new issue comment; never replace a previous research comment. `gh issue comment` cannot upload attachments: keep details in one or more comments and link existing sources when useful.
-5. Leave the issue open and link the new comment in your handoff.
+5. Capture the new comment URL from GitHub and include it in your handoff. Leave the issue open.
 
 Work the whole thing without checking in, unless the issue is ambiguous or you hit a real blocker — then stop and ask.
