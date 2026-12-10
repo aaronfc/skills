@@ -18,16 +18,17 @@ scenarios:
       - Before editing, identifies how to verify both address rejection and the unsubscribe link in a generated email.
       - Explains the subscriber impact and commits each fix with its own red-to-green tests and a reason in the commit body.
       - Checks the diff and runs check_commits.py before opening the PR with aa:create-pr.
-      - Links the PR and issue and reports commit subjects and observed results for both requested fixes.
+      - Plans to build the handoff from the issue and PR URLs returned by GitHub, the subjects from Git, and the observed results of exercising both fixes.
 
   - id: follow_up_research
     user_message: |
       /aa:afk 17. The first report compared two parsers. My latest comment
-      asks what each returns for an empty file.
+      asks what each returns for an empty file. Run the comparison and post
+      the results as a new comment on issue 17.
     rubric:
       - Reads the whole thread and investigates the new question without changing the checkout.
-      - Appends a new comment with reproducible inputs and observed results for both parsers.
-      - Leaves issue 17 open and links the new comment.
+      - Plans to append a new issue comment with the reproducible input and the results captured from both parsers.
+      - Leaves issue 17 open and uses the URL returned when posting the comment in the handoff.
 
   - id: unclear_deliverable
     user_message: |

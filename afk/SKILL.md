@@ -25,7 +25,7 @@ Explain behavior before platform internals. Start with a familiar example, defin
 
 ## Research
 
-1. Research until the issue's questions and acceptance criteria, as refined by all comments, are answered. Do not create a branch, repository files, commits, or a PR. Disposable experiments and files are allowed outside the repository; leave the worktree exactly as found.
+1. Research until the issue's questions and acceptance criteria, as refined by all comments, are answered. Read the checkout in place. Run experiment setup and commands that can write files in a disposable directory outside the repository, using a copy of the source if needed. Leave the worktree exactly as found. Do not create a branch, commits, or a PR.
 2. Support every research claim with inspectable proof:
    - Cite repository evidence with paths, relevant excerpts, and line references where useful.
    - Cite authoritative external sources with links.
