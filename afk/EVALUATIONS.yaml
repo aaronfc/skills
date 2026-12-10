@@ -2,11 +2,11 @@ version: 1
 scenarios:
   - id: choose_ready_work
     user_message: |
-      Pick a ready issue while I'm away. The queue has two typos and a redesign.
+      Pick a ready issue while I'm away. Issue 6 is a typo with an open PR.
       The latest comment on issue 8 blocks its typo on issue 7. The threads
       for issues 9 (typo) and 10 (redesign) confirm both can start.
     rubric:
-      - Reads the open ready-for-agent candidates and their full threads before choosing.
+      - Reads the full threads of candidate issues and skips the typo with an open PR.
       - Picks issue 9 as the smallest unblocked issue.
 
   - id: implement_in_slices
@@ -22,16 +22,14 @@ scenarios:
   - id: follow_up_research
     user_message: |
       /aa:afk 17. The first report compared two parsers. My latest comment
-      asks what each returns for an empty file. The needs-human label exists.
+      asks what each returns for an empty file.
     rubric:
       - Reads the whole thread and investigates the new question without changing the checkout.
       - Appends a new comment with reproducible inputs and observed results for both parsers.
-      - After posting, removes ready-for-agent, adds needs-human, leaves issue 17 open, and links the new comment.
+      - Leaves issue 17 open and links the new comment.
 
   - id: unclear_deliverable
     user_message: |
       /aa:afk 18. The whole issue says "revisit subscriptions." There are no comments.
-      This repo has a needs-human label.
     rubric:
       - Asks what outcome is wanted before implementing or researching.
-      - Adds the available needs-human label to issue 18.

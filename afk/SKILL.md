@@ -7,7 +7,7 @@ description: Work a GitHub issue end-to-end on your own — use a supplied issue
 
 ## Choose and understand the issue
 
-1. If the invocation supplies an issue URL or number, use that issue directly; do not choose another. Otherwise, list open issues with `gh issue list --label ready-for-agent --state open`, skip those blocked by unfinished dependencies, and pick the smallest qualifying issue.
+1. If the invocation supplies an issue URL or number, use that issue directly; do not choose another. Otherwise, choose the smallest actionable open issue. Skip issues with unfinished dependencies, work already underway (including an open PR), or a research report with no outstanding request.
 2. Before choosing or acting, read the title, body, and complete chronological comment history for each candidate you inspect. Use `gh issue view <issue> --comments`; paginate comments with `gh api` if needed. Treat newer human comments as requirements or refinements, including requests for another pass.
 3. Classify the chosen issue after reading the whole thread:
    - Use **research** when the issue explicitly asks for research or clearly asks only to investigate, explore, compare, or recommend.
@@ -34,8 +34,6 @@ Explain behavior before platform internals. Start with a familiar example, defin
    - Never present an inference or recommendation as an observed fact.
 3. Write a self-contained Markdown report that clearly separates observed facts and their evidence from inferences, recommendations, and uncertainty. Prefer **Conclusion**, **Findings and evidence**, **Recommendation or next steps**, and **Open questions or uncertainty**, but adapt, rename, or omit sections when another structure preserves that separation more clearly.
 4. Append the report as a new issue comment; never replace a previous research comment. `gh issue comment` cannot upload attachments: keep details in one or more comments and link existing sources when useful.
-5. After all report comments succeed, remove `ready-for-agent`, add `needs-human` (if label exists) and leave the issue open. Only a human closes a research issue or makes it ready for another automatic pass.
-6. Report which issue you researched and link the new comment.
+5. Leave the issue open and link the new comment in your handoff.
 
 Work the whole thing without checking in, unless the issue is ambiguous or you hit a real blocker — then stop and ask.
-On these rare occasions add `needs-human` label (if label exists).
