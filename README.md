@@ -51,6 +51,8 @@ To contribute, enable the [pre-push hook](.githooks/pre-push) once per clone wit
 
 ## Changelog
 
+- **2026-12-10** — `aa:afk` now picks the smallest actionable issue when none is specified and skips work already underway. It no longer relies on or updates tracker labels.
+
 - **2026-12-03** — Clean up and automate README.
 
 - **2026-11-24** — Renamed `review-code` to `review-pr` and `walk-pr` to `gandalf`. Added `my-words` alongside `publish-review` to try drafting findings and review-thread replies with one skill.
