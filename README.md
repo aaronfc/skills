@@ -47,7 +47,7 @@ Or use the local symlink install:
 
 Some skills ship with an `EVALUATIONS.yaml`. I'm using these to dogfood [unvibe](https://github.com/aaronfc/unvibe), a framework I built for writing evaluations for skills.
 
-To contribute, enable the [pre-push hook](.githooks/pre-push) once per clone with `git config --local core.hooksPath .githooks`. Install `unvibe` and run `unvibe setup` before pushing a skill with evaluations. The hook evaluates changed skills at the branch tip being pushed, including changes under a skill’s scripts and tests. A failed evaluation blocks the push.
+To contribute, enable the [pre-push hook](.githooks/pre-push) once per clone with `git config --local core.hooksPath .githooks`. The hook uses an installed `unvibe` or runs it through `uvx`. Configure your evaluation harness and models with `unvibe setup` or `uvx --from git+https://github.com/aaronfc/unvibe.git unvibe setup`. The hook evaluates changed skills at the branch tip being pushed, including changes under a skill’s scripts and tests. A failed evaluation blocks the push.
 
 ## Changelog
 

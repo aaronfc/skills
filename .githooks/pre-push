@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -46,6 +47,12 @@ def main():
         })
         if not skills:
             continue
+        if shutil.which("unvibe"):
+            runner = ["unvibe"]
+        elif shutil.which("uvx"):
+            runner = ["uvx", "--from", "git+https://github.com/aaronfc/unvibe.git", "unvibe"]
+        else:
+            sys.exit("Push blocked. Install uv or unvibe to run skill evaluations.")
         with TemporaryDirectory() as tmp:
             snapshot = Path(tmp) / "tree"
             snapshot.mkdir()
@@ -54,10 +61,7 @@ def main():
             git("checkout-index", "--all", f"--prefix={snapshot}/", env=env)
             for directory in skills:
                 print(f"Running unvibe for {directory} at {tip[:12]}", flush=True)
-                try:
-                    result = subprocess.run(["unvibe", str(snapshot / directory)])
-                except FileNotFoundError:
-                    sys.exit("Push blocked. Install unvibe on PATH and run unvibe setup.")
+                result = subprocess.run([*runner, str(snapshot / directory)])
                 if result.returncode:
                     sys.exit(f"Push blocked. unvibe failed for {directory} (exit {result.returncode}).")
 
