@@ -7,7 +7,7 @@ description: Work a GitHub issue end-to-end on your own — use a supplied issue
 
 ## Choose and understand the issue
 
-1. If the invocation supplies an issue URL or number, use that issue directly; do not choose another. Otherwise, choose the smallest actionable open issue. Skip issues with unfinished dependencies, work already underway (including an open PR), or a research report with no outstanding request.
+1. If the invocation supplies an issue URL or number, use that issue directly. Otherwise, choose the smallest actionable open issue. Check the current state of linked PRs and dependencies before selecting. Skip issues with unfinished dependencies, work already underway (including an open PR), or a research report with no outstanding request.
 2. Before choosing or acting, read the title, body, and complete chronological comment history for each candidate you inspect. Use `gh issue view <issue> --comments`; paginate comments with `gh api` if needed. Treat newer human comments as requirements or refinements, including requests for another pass.
 3. Classify the chosen issue after reading the whole thread:
    - Use **research** when the requested deliverable is findings or a recommendation. A request to investigate and fix a problem is implementation.
