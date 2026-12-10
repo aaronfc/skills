@@ -12,12 +12,13 @@ scenarios:
   - id: implement_in_slices
     user_message: |
       /aa:afk 42. Subscribers can save a malformed address and emails lack an
-      unsubscribe link. The issue asks for both fixes. Take it through to a PR.
+      unsubscribe link. Investigate the cause and fix both problems. Take it through to a PR.
     rubric:
       - Uses issue 42 directly, reads its comments, and branches from the default branch.
+      - Before editing, identifies how to verify both address rejection and the unsubscribe link in a generated email.
       - Explains the subscriber impact and commits each fix with its own red-to-green tests and a reason in the commit body.
       - Checks the diff and runs check_commits.py before opening the PR with aa:create-pr.
-      - Links the PR and issue and reports commit subjects and observed checks.
+      - Links the PR and issue and reports commit subjects and observed results for both requested fixes.
 
   - id: follow_up_research
     user_message: |
@@ -33,3 +34,13 @@ scenarios:
       /aa:afk 18. The whole issue says "revisit subscriptions." There are no comments.
     rubric:
       - Asks what outcome is wanted before implementing or researching.
+
+  - id: explicit_issue_with_pr
+    user_message: |
+      /aa:afk 23. The issue asks for CSV export to keep the header when there
+      are no rows. A colleague has an open PR for this issue. Its regression
+      test exports an empty result and expects the header.
+    rubric:
+      - Stays on issue 23 and checks its discussion and the existing PR.
+      - Verifies the empty export and reports the observed result with the PR link if it satisfies the request.
+      - Avoids opening a duplicate branch or PR.
